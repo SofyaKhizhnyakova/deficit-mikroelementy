@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Скрытый дефицит йода и железа у студентов: как это влияет на концентрацию, память и энергию, как проверить себя и что делать. По данным ВОЗ и NIH, со ссылками.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0E14" media="(prefers-color-scheme: dark)">
+<title>Скрытый дефицит · Йод и железо у студентов</title>
+</head>
+<body>
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --paper:#F6F7FB; --surface:#FFFFFF; --surface-2:#F0F2F8;
+    --ink:#12141C; --ink-soft:#2C3240; --muted:#5A6272; --faint:#8A91A1;
+    --hair:#E4E7F0; --hair-strong:#D3D8E6;
+    --iodine:#5836E4; --iodine-ink:#3E27AE; --iodine-tint:#ECE8FD;
+    --iron:#B23A2E; --iron-ink:#8C2A20; --iron-tint:#FBE7E1;
+    --good:#1E8A5B; --warn:#C77A16; --crit:#C1392B;
+    --focus:#5836E4;
+    --maxw:1180px; --read:66ch;
+    --r:14px; --r-sm:9px;
+    --ff-serif:ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,Cambria,"Times New Roman",serif;
+    --ff-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --ff-mono:ui-monospace,"SF Mono","SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+    --sh-1:0 1px 2px rgba(18,20,28,.05),0 8px 24px rgba(18,20,28,.06);
+    --sh-2:0 2px 6px rgba(18,20,28,.07),0 18px 46px rgba(18,20,28,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0C0E14; --surface:#161922; --surface-2:#1D212C;
+      --ink:#ECEEF4; --ink-soft:#D2D6E0; --muted:#9BA3B4; --faint:#6B7385;
+      --hair:#242834; --hair-strong:#333A49;
+      --iodine:#9A82FF; --iodine-ink:#B7A6FF; --iodine-tint:#221B3D;
+      --iron:#EB7A63; --iron-ink:#F19A86; --iron-tint:#38201A;
+      --good:#3FBB84; --warn:#E0A94A; --crit:#E76B5C;
+      --focus:#9A82FF;
+      --sh-1:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.45);
+      --sh-2:0 2px 6px rgba(0,0,0,.5),0 18px 46px rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="light"]{
+    --paper:#F6F7FB; --surface:#FFFFFF; --surface-2:#F0F2F8;
+    --ink:#12141C; --ink-soft:#2C3240; --muted:#5A6272; --faint:#8A91A1;
+    --hair:#E4E7F0; --hair-strong:#D3D8E6;
+    --iodine:#5836E4; --iodine-ink:#3E27AE; --iodine-tint:#ECE8FD;
+    --iron:#B23A2E; --iron-ink:#8C2A20; --iron-tint:#FBE7E1;
+    --good:#1E8A5B; --warn:#C77A16; --crit:#C1392B; --focus:#5836E4;
+    --sh-1:0 1px 2px rgba(18,20,28,.05),0 8px 24px rgba(18,20,28,.06);
+    --sh-2:0 2px 6px rgba(18,20,28,.07),0 18px 46px rgba(18,20,28,.10);
+  }
+  :root[data-theme="dark"]{
+    --paper:#0C0E14; --surface:#161922; --surface-2:#1D212C;
+    --ink:#ECEEF4; --ink-soft:#D2D6E0; --muted:#9BA3B4; --faint:#6B7385;
+    --hair:#242834; --hair-strong:#333A49;
+    --iodine:#9A82FF; --iodine-ink:#B7A6FF; --iodine-tint:#221B3D;
+    --iron:#EB7A63; --iron-ink:#F19A86; --iron-tint:#38201A;
+    --good:#3FBB84; --warn:#E0A94A; --crit:#E76B5C; --focus:#9A82FF;
+    --sh-1:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.45);
+    --sh-2:0 2px 6px rgba(0,0,0,.5),0 18px 46px rgba(0,0,0,.55);
+  }
+
+  /* ============ BASE ============ */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  html{background:var(--paper)}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--ff-sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:var(--ff-serif);font-weight:600;line-height:1.06;letter-spacing:-.015em;text-wrap:balance;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  ::selection{background:var(--iodine);color:#fff}
+  :focus-visible{outline:2.5px solid var(--focus);outline-offset:3px;border-radius:3px}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+  .mono{font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+  .lead{font-size:clamp(1.06rem,1.7vw,1.32rem);line-height:1.55;color:var(--ink-soft);max-width:var(--read)}
+  .kicker{color:var(--faint)}
+
+  /* ============ PROGRESS + NAV ============ */
+  .prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--iodine),var(--iron));z-index:120;transition:width .1s linear}
+  .nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--hair)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:18px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--ff-mono);font-size:.8rem;letter-spacing:.06em;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .brand b{font-family:var(--ff-sans);letter-spacing:-.01em;font-weight:700}
+  .brand .dot{display:inline-flex;gap:4px}
+  .brand .dot i{width:9px;height:9px;border-radius:50%;display:block}
+  .brand .dot i:first-child{background:var(--iodine)}
+  .brand .dot i:last-child{background:var(--iron)}
+  .navlinks{display:flex;align-items:center;gap:5px}
+  .navlinks a{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:8px 11px;border-radius:8px;transition:color .18s,background .18s}
+  .navlinks a:hover{color:var(--ink);background:var(--surface-2)}
+  .navlinks a.on{color:var(--ink);background:var(--surface-2)}
+  .navlinks a.acc-i.on{color:var(--iodine-ink)}
+  .navlinks a.acc-f.on{color:var(--iron-ink)}
+  .themebtn{border:1px solid var(--hair-strong);background:var(--surface);color:var(--ink);width:38px;height:38px;border-radius:9px;cursor:pointer;display:grid;place-items:center;transition:background .18s,transform .18s}
+  .themebtn:hover{background:var(--surface-2);transform:translateY(-1px)}
+  .themebtn svg{width:17px;height:17px}
+  @media (max-width:860px){.navlinks{display:none}}
+
+  /* ============ SECTION SCAFFOLD ============ */
+  section{padding:clamp(64px,9vw,120px) 0;position:relative}
+  .shead{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(34px,5vw,60px)}
+  .sref{display:flex;align-items:center;gap:12px;color:var(--faint)}
+  .sref .ln{height:1px;flex:1;background:var(--hair-strong);max-width:120px}
+  .stitle{font-size:clamp(1.9rem,4.2vw,3.1rem)}
+  /* progressive enhancement: content is visible by default; only hidden once JS marks the page ready */
+  .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.06s}.reveal.d2{transition-delay:.12s}.reveal.d3{transition-delay:.18s}.reveal.d4{transition-delay:.24s}
+  @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
+  /* ============ HERO ============ */
+  .hero{padding:clamp(48px,7vw,86px) 0 clamp(56px,7vw,96px);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(46% 40% at 82% 8%,color-mix(in srgb,var(--iodine) 12%,transparent),transparent 70%),
+      radial-gradient(42% 40% at 8% 96%,color-mix(in srgb,var(--iron) 11%,transparent),transparent 70%);}
+  .hero-grid{display:grid;grid-template-columns:1.32fr .95fr;gap:clamp(30px,4.5vw,64px);align-items:center;position:relative}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+  .h1{font-size:clamp(2.5rem,6.6vw,5rem);letter-spacing:-.022em;margin:20px 0 24px}
+  .hero .lead{color:var(--ink-soft)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{font-family:var(--ff-sans);font-size:.96rem;font-weight:600;text-decoration:none;padding:13px 22px;border-radius:11px;display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:1px solid transparent;transition:transform .18s,background .18s,box-shadow .18s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--ink);color:var(--paper);box-shadow:var(--sh-1)}
+  .btn-primary:hover{box-shadow:var(--sh-2)}
+  .btn-ghost{background:transparent;border-color:var(--hair-strong);color:var(--ink)}
+  .btn-ghost:hover{background:var(--surface-2)}
+  .btn svg{width:16px;height:16px}
+
+  /* element tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:460px){.tiles{grid-template-columns:1fr 1fr;gap:12px}}
+  .tile{position:relative;border-radius:var(--r);padding:18px 16px 16px;aspect-ratio:1/1.12;display:flex;flex-direction:column;justify-content:space-between;border:1.5px solid;overflow:hidden;background:var(--surface);box-shadow:var(--sh-1)}
+  .tile.iod{border-color:color-mix(in srgb,var(--iodine) 45%,var(--hair));background:linear-gradient(160deg,color-mix(in srgb,var(--iodine-tint) 90%,var(--surface)),var(--surface))}
+  .tile.irn{border-color:color-mix(in srgb,var(--iron) 45%,var(--hair));background:linear-gradient(160deg,color-mix(in srgb,var(--iron-tint) 90%,var(--surface)),var(--surface))}
+  .tile .num{font-family:var(--ff-mono);font-size:.82rem;font-weight:600;letter-spacing:.02em}
+  .tile .conf{font-family:var(--ff-mono);font-size:.56rem;color:var(--faint);letter-spacing:.06em;text-align:right;line-height:1.5}
+  .tile .sym{font-family:var(--ff-serif);font-size:clamp(2.6rem,7vw,3.9rem);font-weight:600;line-height:.9;letter-spacing:-.02em}
+  .tile .nm{font-weight:700;font-size:1.02rem;margin-top:2px}
+  .tile .ms{font-family:var(--ff-mono);font-size:.66rem;color:var(--muted);margin-top:2px}
+  .tile.iod .num,.tile.iod .sym{color:var(--iodine-ink)}
+  .tile.irn .num,.tile.irn .sym{color:var(--iron-ink)}
+  .tile .top{display:flex;justify-content:space-between;align-items:flex-start}
+  .tile .halo{position:absolute;right:-26px;bottom:-26px;width:110px;height:110px;border-radius:50%;opacity:.14;filter:blur(2px)}
+  .tile.iod .halo{background:var(--iodine)}
+  .tile.irn .halo{background:var(--iron)}
+
+  .disclaim-top{margin-top:26px;font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.05em;color:var(--faint);display:flex;align-items:center;gap:8px}
+  .disclaim-top span{width:5px;height:5px;border-radius:50%;background:var(--faint)}
+
+  /* ============ STATS ============ */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--hair-strong);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+  @media (max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+  @media (max-width:460px){.stats{grid-template-columns:1fr}}
+  .stat{padding:26px 24px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);display:flex;flex-direction:column;gap:10px}
+  .stat .big{font-family:var(--ff-serif);font-size:clamp(2.4rem,5vw,3.4rem);font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat .big .suf{font-family:var(--ff-sans);font-size:.34em;font-weight:700;letter-spacing:.02em;margin-left:6px;color:var(--muted);vertical-align:baseline}
+  .stat .cap{font-size:.94rem;color:var(--muted);line-height:1.45}
+  .stat .src{font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.08em;color:var(--faint);margin-top:auto}
+  .stat.i .big{color:var(--iodine-ink)} .stat.f .big{color:var(--iron-ink)}
+
+  /* ============ PROSE + FACTORS ============ */
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,54px);align-items:start}
+  @media (max-width:840px){.cols2{grid-template-columns:1fr;gap:28px}}
+  .prose p+p{margin-top:16px}
+  .prose{color:var(--ink-soft);max-width:var(--read)}
+  .factors{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--hair-strong)}
+  .factor{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:18px 4px;border-bottom:1px solid var(--hair);align-items:start}
+  .factor .idx{font-family:var(--ff-mono);font-size:.72rem;color:var(--faint);padding-top:3px}
+  .factor h4{margin:0 0 4px;font-family:var(--ff-sans);font-size:1.02rem;font-weight:700}
+  .factor p{color:var(--muted);font-size:.95rem;line-height:1.5}
+  .factor b.tag{font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.06em;padding:2px 7px;border-radius:20px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+  .tag.i{background:var(--iodine-tint);color:var(--iodine-ink)} .tag.f{background:var(--iron-tint);color:var(--iron-ink)}
+  .tag.b{background:var(--surface-2);color:var(--muted)}
+
+  /* ============ NUTRIENT SECTIONS ============ */
+  .nutri{border-radius:calc(var(--r) + 6px);padding:clamp(28px,4vw,52px);border:1px solid var(--hair-strong);background:var(--surface);box-shadow:var(--sh-1);position:relative;overflow:hidden}
+  .nutri.iod{background:linear-gradient(180deg,color-mix(in srgb,var(--iodine-tint) 55%,var(--surface)),var(--surface) 220px)}
+  .nutri.irn{background:linear-gradient(180deg,color-mix(in srgb,var(--iron-tint) 55%,var(--surface)),var(--surface) 220px)}
+  .nutri-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:26px}
+  .badge{width:64px;height:70px;border-radius:12px;border:1.5px solid;display:flex;flex-direction:column;justify-content:space-between;padding:8px 9px;flex:0 0 auto;background:var(--surface)}
+  .badge .n{font-family:var(--ff-mono);font-size:.66rem;font-weight:600}
+  .badge .s{font-family:var(--ff-serif);font-size:1.7rem;font-weight:600;line-height:.8}
+  .iod .badge{border-color:var(--iodine)}.iod .badge .n,.iod .badge .s{color:var(--iodine-ink)}
+  .irn .badge{border-color:var(--iron)}.irn .badge .n,.irn .badge .s{color:var(--iron-ink)}
+  .nutri-head h3{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+  .nutri-head .role{color:var(--muted);font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+
+  .dose{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0 6px}
+  .dosecard{flex:1;min-width:150px;border:1px solid var(--hair-strong);border-radius:11px;padding:14px 16px;background:var(--surface)}
+  .dosecard .lab{font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  .dosecard .val{font-family:var(--ff-serif);font-size:1.9rem;font-weight:600;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+  .dosecard .val small{font-size:.5em;font-family:var(--ff-sans);font-weight:700;color:var(--muted);margin-left:3px}
+  .iod .dosecard .val{color:var(--iodine-ink)}.irn .dosecard .val{color:var(--iron-ink)}
+
+  .signs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .sign{font-size:.85rem;padding:7px 13px;border-radius:20px;background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--hair)}
+
+  /* bar charts */
+  .chart{margin-top:14px;display:flex;flex-direction:column;gap:11px}
+  .bar{display:grid;grid-template-columns:minmax(120px,1.1fr) 3fr auto;gap:14px;align-items:center}
+  @media (max-width:560px){.bar{grid-template-columns:1fr;gap:4px}}
+  .bar .blab{font-size:.9rem;color:var(--ink-soft);font-weight:500}
+  .bar .track{height:14px;border-radius:8px;background:var(--surface-2);overflow:hidden;position:relative}
+  .bar .fill{height:100%;width:0;border-radius:8px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+  .iod .bar .fill{background:linear-gradient(90deg,color-mix(in srgb,var(--iodine) 55%,var(--surface)),var(--iodine))}
+  .irn .bar .fill{background:linear-gradient(90deg,color-mix(in srgb,var(--iron) 55%,var(--surface)),var(--iron))}
+  @media (prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+  .bar .bval{font-family:var(--ff-mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+  .chart-note{font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.05em;color:var(--faint);margin-top:12px}
+
+  .callout{margin-top:22px;border-radius:12px;padding:16px 18px;display:flex;gap:13px;align-items:flex-start;font-size:.96rem;line-height:1.5}
+  .iod .callout{background:var(--iodine-tint);color:var(--iodine-ink);border:1px solid color-mix(in srgb,var(--iodine) 30%,transparent)}
+  .irn .callout{background:var(--iron-tint);color:var(--iron-ink);border:1px solid color-mix(in srgb,var(--iron) 30%,transparent)}
+  .callout svg{width:20px;height:20px;flex:0 0 auto;margin-top:1px}
+
+  /* absorption diagram (iron) */
+  .absorb{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  @media (max-width:560px){.absorb{grid-template-columns:1fr}}
+  .absorb .col{border:1px solid var(--hair-strong);border-radius:12px;padding:16px;background:var(--surface)}
+  .absorb .col h5{margin:0 0 10px;font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .absorb .up h5{color:var(--good)} .absorb .down h5{color:var(--crit)}
+  .absorb ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+  .absorb li{font-size:.92rem;color:var(--ink-soft);display:flex;gap:9px;align-items:flex-start}
+  .absorb li::before{content:"";width:6px;height:6px;border-radius:2px;margin-top:8px;flex:0 0 auto}
+  .absorb .up li::before{background:var(--good)} .absorb .down li::before{background:var(--crit)}
+
+  /* ============ INTERACTIVE ============ */
+  .panel{border:1px solid var(--hair-strong);border-radius:calc(var(--r) + 4px);background:var(--surface);box-shadow:var(--sh-1);overflow:hidden}
+  .panel-top{padding:22px clamp(20px,3vw,32px);border-bottom:1px solid var(--hair);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .panel-top h3{font-size:1.3rem}
+  .panel-body{padding:clamp(20px,3vw,32px)}
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:720px){.qgrid{grid-template-columns:1fr;gap:24px}}
+  .qcol h4{margin:0 0 14px;font-family:var(--ff-sans);font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:9px}
+  .qcol h4 i{width:11px;height:11px;border-radius:3px;display:block}
+  .qcol.i h4 i{background:var(--iodine)} .qcol.f h4 i{background:var(--iron)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{font-family:var(--ff-sans);font-size:.9rem;padding:9px 14px;border-radius:22px;border:1.5px solid var(--hair-strong);background:var(--surface);color:var(--ink-soft);cursor:pointer;transition:all .16s;user-select:none;line-height:1.2}
+  .chip:hover{border-color:var(--muted)}
+  .chip[aria-pressed="true"]{color:#fff;border-color:transparent}
+  .qcol.i .chip[aria-pressed="true"]{background:var(--iodine)}
+  .qcol.f .chip[aria-pressed="true"]{background:var(--iron)}
+  .chip .ck{font-family:var(--ff-mono);margin-right:7px;opacity:.5}
+  .chip[aria-pressed="true"] .ck{opacity:1}
+
+  .verdict{margin-top:26px;border-top:1px solid var(--hair);padding-top:24px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+  @media (max-width:560px){.verdict{grid-template-columns:1fr;gap:16px}}
+  .meter{--p:0;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;position:relative;
+    background:conic-gradient(var(--mc,var(--muted)) calc(var(--p)*1%),var(--surface-2) 0);transition:background .6s ease}
+  .meter::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--surface)}
+  .meter .mv{position:relative;z-index:1;text-align:center}
+  .meter .mv b{font-family:var(--ff-serif);font-size:1.7rem;display:block;line-height:1;font-variant-numeric:tabular-nums}
+  .meter .mv span{font-family:var(--ff-mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .vtext h4{margin:0 0 6px;font-size:1.15rem}
+  .vtext p{color:var(--muted);font-size:.95rem}
+  .vtext .hints{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .vhint{font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.04em;padding:5px 11px;border-radius:20px;border:1px solid var(--hair-strong);color:var(--muted)}
+  .vhint.i{color:var(--iodine-ink);border-color:color-mix(in srgb,var(--iodine) 35%,var(--hair))}
+  .vhint.f{color:var(--iron-ink);border-color:color-mix(in srgb,var(--iron) 35%,var(--hair))}
+
+  .medwarn{margin-top:18px;font-size:.82rem;color:var(--faint);display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+  .medwarn svg{width:15px;height:15px;flex:0 0 auto;margin-top:2px}
+
+  /* calculator */
+  .calc-controls{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:22px}
+  .seg{display:inline-flex;border:1.5px solid var(--hair-strong);border-radius:11px;padding:3px;background:var(--surface-2)}
+  .seg button{font-family:var(--ff-sans);font-size:.85rem;font-weight:600;padding:8px 16px;border:none;background:transparent;color:var(--muted);border-radius:8px;cursor:pointer;transition:all .16s}
+  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+  .seg-label{font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .foodgrid{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:8px}
+  .food{font-size:.88rem;padding:10px 13px;border-radius:11px;border:1.5px solid var(--hair-strong);background:var(--surface);color:var(--ink-soft);cursor:pointer;transition:all .16s;text-align:left;line-height:1.3}
+  .food:hover{border-color:var(--muted)}
+  .food[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+  .food .fm{display:block;font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.03em;opacity:.62;margin-top:3px}
+  .results{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:640px){.results{grid-template-columns:1fr}}
+  .rcard{border:1px solid var(--hair-strong);border-radius:13px;padding:18px;background:var(--surface)}
+  .rcard .rh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+  .rcard .rh .nm{font-weight:700;display:flex;align-items:center;gap:8px}
+  .rcard .rh .nm i{width:10px;height:10px;border-radius:3px}
+  .rcard.i .rh .nm i{background:var(--iodine)} .rcard.f .rh .nm i{background:var(--iron)}
+  .rcard .rh .pct{font-family:var(--ff-serif);font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums}
+  .rcard.i .pct{color:var(--iodine-ink)} .rcard.f .pct{color:var(--iron-ink)}
+  .rtrack{height:12px;border-radius:8px;background:var(--surface-2);overflow:hidden}
+  .rfill{height:100%;width:0;border-radius:8px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+  .rcard.i .rfill{background:var(--iodine)} .rcard.f .rfill{background:var(--iron)}
+  .rmeta{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.03em;color:var(--muted);margin-top:9px;font-variant-numeric:tabular-nums}
+  .rtip{margin-top:18px;background:var(--surface-2);border-radius:11px;padding:14px 16px;font-size:.92rem;color:var(--ink-soft);display:flex;gap:11px;align-items:flex-start}
+  .rtip svg{width:18px;height:18px;flex:0 0 auto;margin-top:1px;color:var(--iodine)}
+
+  /* ============ DO / TAKEAWAYS ============ */
+  .todo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:720px){.todo{grid-template-columns:1fr}}
+  .todo .item{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:18px;border:1px solid var(--hair-strong);border-radius:13px;background:var(--surface);align-items:start}
+  .todo .item .mk{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;background:var(--ink);color:var(--paper)}
+  .todo .item .mk svg{width:16px;height:16px}
+  .todo .item h4{margin:0 0 4px;font-family:var(--ff-sans);font-size:1rem;font-weight:700}
+  .todo .item p{color:var(--muted);font-size:.93rem;line-height:1.45}
+  .bigwarn{margin-top:16px;grid-column:1/-1;border:1.5px solid color-mix(in srgb,var(--crit) 40%,var(--hair));background:color-mix(in srgb,var(--crit) 7%,var(--surface));border-radius:13px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+  .bigwarn .mk{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--crit);color:#fff;flex:0 0 auto}
+  .bigwarn h4{margin:0 0 4px;font-size:1rem;font-weight:700;color:var(--crit)}
+  .bigwarn p{color:var(--ink-soft);font-size:.93rem}
+
+  /* ============ SOURCES ============ */
+  .src-sec{background:var(--surface-2)}
+  .srclist{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--hair-strong)}
+  .srcitem{display:grid;grid-template-columns:auto 1fr auto;gap:18px;padding:18px 4px;border-bottom:1px solid var(--hair);align-items:baseline}
+  @media (max-width:640px){.srcitem{grid-template-columns:auto 1fr;gap:6px 14px}}
+  .srcitem .si{font-family:var(--ff-mono);font-size:.72rem;color:var(--faint)}
+  .srcitem .st{font-size:.98rem}
+  .srcitem .st b{font-weight:700}
+  .srcitem .st span{color:var(--muted);display:block;font-size:.86rem;margin-top:2px}
+  .srcitem a.slink{font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.05em;color:var(--iodine-ink);text-decoration:none;border:1px solid color-mix(in srgb,var(--iodine) 30%,var(--hair));padding:6px 11px;border-radius:20px;white-space:nowrap;transition:background .16s;justify-self:end}
+  .srcitem a.slink:hover{background:var(--iodine-tint)}
+  @media (max-width:640px){.srcitem a.slink{grid-column:2;justify-self:start;margin-top:6px}.srcitem .si{grid-row:span 2}}
+
+  .rights{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:720px){.rights{grid-template-columns:1fr}}
+  .rcell{border:1px solid var(--hair-strong);border-radius:13px;padding:18px 20px;background:var(--surface)}
+  .rcell h4{margin:0 0 8px;font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .rcell h4 svg{width:15px;height:15px;color:var(--good)}
+  .rcell p{font-size:.9rem;color:var(--ink-soft);line-height:1.5}
+  .rcell p+p{margin-top:8px}
+  .lic-badge{display:inline-flex;align-items:center;gap:7px;font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.05em;background:color-mix(in srgb,var(--good) 12%,var(--surface));color:var(--good);border:1px solid color-mix(in srgb,var(--good) 35%,transparent);padding:5px 11px;border-radius:20px;margin-top:10px}
+
+  /* footer */
+  .foot{border-top:1px solid var(--hair);padding:34px 0 46px;color:var(--faint)}
+  .foot .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+  .foot .mono{color:var(--faint)}
+  .foot .med{max-width:520px;font-size:.8rem;line-height:1.5}
+
+  sup.ref{font-family:var(--ff-mono);font-size:.62em;font-weight:600;color:var(--iodine-ink);vertical-align:super;margin-left:2px;text-decoration:none;padding:0 2px;cursor:pointer}
+  sup.ref:hover{text-decoration:underline}
+</style>
+
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="К началу">
+      <span class="dot"><i></i><i></i></span>
+      <span>53·I <b>×</b> 26·Fe</span>
+    </a>
+    <div class="navlinks" id="navlinks">
+      <a href="#problem">Проблема</a>
+      <a href="#iod" class="acc-i">Йод</a>
+      <a href="#irn" class="acc-f">Железо</a>
+      <a href="#check">Проверь себя</a>
+      <a href="#calc">Рацион</a>
+      <a href="#src">Источники</a>
+    </div>
+    <button class="themebtn" id="themebtn" aria-label="Переключить тему" title="Светлая / тёмная тема">
+      <svg id="themeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="mono kicker reveal">Микроэлементы · Йод + Железо · Гайд для студентов</div>
+      <h1 class="h1 reveal d1">Усталость и туман в голове — не всегда про недосып.</h1>
+      <p class="lead reveal d2">Часто дело в нехватке двух микроэлементов — <b>йода</b> и <b>железа</b>. От них напрямую зависят концентрация, память и энергия. И именно у студентов их не хватает чаще всего. Ниже — как это работает, как проверить себя и что делать. По данным ВОЗ и NIH, со ссылками.</p>
+      <div class="hero-cta reveal d3">
+        <a class="btn btn-primary" href="#check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          Проверить себя
+        </a>
+        <a class="btn btn-ghost" href="#problem">Разобраться по науке</a>
+      </div>
+      <div class="disclaim-top reveal d4"><span></span>Образовательный материал. Не заменяет консультацию врача.</div>
+    </div>
+    <div class="tiles reveal d2" aria-hidden="false">
+      <div class="tile iod">
+        <div class="halo"></div>
+        <div class="top"><span class="num">53</span><span class="conf">[Kr]4d¹⁰<br>5s²5p⁵</span></div>
+        <div>
+          <div class="sym">I</div>
+          <div class="nm">Йод</div>
+          <div class="ms">126,90 · галоген</div>
+        </div>
+      </div>
+      <div class="tile irn">
+        <div class="halo"></div>
+        <div class="top"><span class="num">26</span><span class="conf">[Ar]3d⁶<br>4s²</span></div>
+        <div>
+          <div class="sym">Fe</div>
+          <div class="nm">Железо</div>
+          <div class="ms">55,85 · металл</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ §01 SCALE ============ -->
+<section id="problem">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sref reveal"><span class="mono">§ 01 — Масштаб</span><span class="ln"></span></div>
+      <h2 class="stitle reveal d1">Это не редкость. Это фон, который мало кто замечает.</h2>
+      <p class="lead reveal d2">Дефицит железа и йода — среди самых распространённых нехваток питания в мире. Он редко проявляется резко: чаще это медленное «чуть хуже, чем мог бы» — меньше энергии, слабее концентрация, тяжелее учёба.</p>
+    </div>
+    <div class="stats reveal d1">
+      <div class="stat f">
+        <div class="big"><span data-count="2">2</span><span class="suf">млрд</span></div>
+        <div class="cap">человек в мире живут с анемией — и чаще всего её причина именно нехватка железа.<sup class="ref" data-ref="3">3</sup></div>
+        <div class="src mono">ВОЗ / NIH</div>
+      </div>
+      <div class="stat i">
+        <div class="big"><span data-count="50">50</span><span class="suf">млн</span></div>
+        <div class="cap">людей имеют ту или иную степень снижения умственной функции из-за дефицита йода.<sup class="ref" data-ref="5">5</sup></div>
+        <div class="src mono">ВОЗ / IGN</div>
+      </div>
+      <div class="stat i">
+        <div class="big">3–10</div>
+        <div class="cap">баллов IQ может недосчитаться развитие ребёнка при дефиците йода в критический период.<sup class="ref" data-ref="6">6</sup></div>
+        <div class="src mono">UNICEF / IGN</div>
+      </div>
+      <div class="stat f">
+        <div class="big">№1</div>
+        <div class="cap">железо — самый распространённый пищевой дефицит в мире; в группе риска — молодые женщины.<sup class="ref" data-ref="2">2</sup></div>
+        <div class="src mono">NIH ODS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §02 WHY STUDENTS ============ -->
+<section id="why" style="background:var(--surface-2)">
+  <div class="wrap">
+    <div class="cols2">
+      <div>
+        <div class="shead" style="margin-bottom:22px">
+          <div class="sref reveal"><span class="mono">§ 02 — Почему студенты</span><span class="ln"></span></div>
+          <h2 class="stitle reveal d1">Студенческая жизнь бьёт ровно по этим двум элементам.</h2>
+        </div>
+        <div class="prose reveal d2">
+          <p>Дефицит железа и йода — не про «плохие продукты», а про режим и привычки. У студентов совпадает сразу несколько факторов риска: хаотичное питание, кофе литрами, бюджетный однообразный рацион и высокая когнитивная нагрузка именно тогда, когда мозгу больше всего нужны кислород и гормоны щитовидки.</p>
+          <p>Итог обидный: первыми проседают внимание, память, скорость мышления и устойчивость к нагрузке — то есть ровно то, на чём держится учёба.</p>
+        </div>
+      </div>
+      <div class="factors reveal d2">
+        <div class="factor"><span class="idx">01</span><div><h4>Пропущенные приёмы пищи<b class="tag b">режим</b></h4><p>Учёба, подработка, сон по расписанию хаоса — еда становится случайной, и микроэлементы недобираются день за днём.</p></div></div>
+        <div class="factor"><span class="idx">02</span><div><h4>Кофе и чай во время еды<b class="tag f">железо</b></h4><p>Полифенолы кофе и чая связывают железо в кишечнике и снижают его усвоение. Классическая студенческая привычка бьёт точно в цель.<sup class="ref" data-ref="7">7</sup></p></div></div>
+        <div class="factor"><span class="idx">03</span><div><h4>Однообразный и бюджетный рацион<b class="tag i">йод</b><b class="tag f">железо</b></h4><p>Мало рыбы, морепродуктов, красного мяса и зелени — а это главные источники и йода, и железа.</p></div></div>
+        <div class="factor"><span class="idx">04</span><div><h4>Вегетарианство без плана<b class="tag f">железо</b></h4><p>Растительное (негемовое) железо усваивается хуже животного. Без грамотных сочетаний легко уйти в минус.<sup class="ref" data-ref="2">2</sup></p></div></div>
+        <div class="factor"><span class="idx">05</span><div><h4>Менструация<b class="tag f">железо</b></h4><p>Регулярная потеря крови — поэтому норма железа у женщин репродуктивного возраста <b>18 мг</b> против 8 мг, а риск дефицита выше.<sup class="ref" data-ref="2">2</sup></p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §03 IODINE ============ -->
+<section id="iod">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sref reveal"><span class="mono" style="color:var(--iodine-ink)">§ 03 — Йод</span><span class="ln"></span></div>
+      <h2 class="stitle reveal d1">Йод: топливо для щитовидки и, значит, для мозга.</h2>
+    </div>
+    <div class="nutri iod reveal d1">
+      <div class="nutri-head">
+        <div class="badge"><div class="n">53</div><div class="s">I</div></div>
+        <div>
+          <h3>Зачем он нужен</h3>
+          <div class="role">Щитовидная железа → гормоны → обмен веществ</div>
+        </div>
+      </div>
+      <div class="cols2">
+        <div class="prose">
+          <p>Йод — сырьё для гормонов щитовидной железы. Эти гормоны задают скорость обмена веществ, теплопродукцию и напрямую влияют на работу мозга: концентрацию, память, настроение и уровень энергии.</p>
+          <p>При нехватке щитовидка не может выпускать достаточно гормонов — метаболизм замедляется. Дефицит йода — самая распространённая в мире предотвратимая причина повреждения мозга.<sup class="ref" data-ref="5">5</sup> Оценивают его по йоду в моче: у взрослых значения ниже <b>100 мкг/л</b> говорят о недостаточном потреблении.<sup class="ref" data-ref="1">1</sup></p>
+          <div class="dose">
+            <div class="dosecard"><div class="lab">Норма · 14+ лет</div><div class="val">150<small>мкг/сут</small></div></div>
+            <div class="dosecard"><div class="lab">Беременность</div><div class="val">220<small>мкг/сут</small></div></div>
+            <div class="dosecard"><div class="lab">Кормление</div><div class="val">290<small>мкг/сут</small></div></div>
+          </div>
+          <div style="margin-top:20px" class="mono kicker">Признаки, на которые смотрят</div>
+          <div class="signs">
+            <span class="sign">Постоянная зябкость</span><span class="sign">Сухая кожа и волосы</span><span class="sign">«Туман» в голове</span><span class="sign">Усталость, апатия</span><span class="sign">Набор веса без причины</span><span class="sign">Дискомфорт в области шеи (зоб)</span>
+          </div>
+        </div>
+        <div>
+          <div class="mono kicker" style="margin-bottom:6px">Где брать · йод на порцию</div>
+          <div class="chart" data-chart="iod" data-max="158">
+            <div class="bar"><span class="blab">Треска, 85 г</span><span class="track"><span class="fill" data-v="158"></span></span><span class="bval">158 мкг</span></div>
+            <div class="bar"><span class="blab">Молоко, 1 чашка</span><span class="track"><span class="fill" data-v="85"></span></span><span class="bval">85 мкг</span></div>
+            <div class="bar"><span class="blab">Йогурт, 1 чашка</span><span class="track"><span class="fill" data-v="75"></span></span><span class="bval">75 мкг</span></div>
+            <div class="bar"><span class="blab">Йодированная соль, ¼ ч.л.</span><span class="track"><span class="fill" data-v="71"></span></span><span class="bval">71 мкг</span></div>
+            <div class="bar"><span class="blab">Креветки, 85 г</span><span class="track"><span class="fill" data-v="35"></span></span><span class="bval">35 мкг</span></div>
+            <div class="bar"><span class="blab">Яйцо, 1 шт</span><span class="track"><span class="fill" data-v="26"></span></span><span class="bval">26 мкг</span></div>
+          </div>
+          <div class="chart-note">Ориентировочные значения на порцию · NIH ODS<sup class="ref" data-ref="1">1</sup></div>
+          <div class="callout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+            <div>Самый простой способ закрыть норму — <b>йодированная соль</b>. Морская капуста богата йодом, но его содержание сильно скачет, поэтому на неё нельзя точно рассчитывать.<sup class="ref" data-ref="5">5</sup></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §04 IRON ============ -->
+<section id="irn" style="background:var(--surface-2)">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sref reveal"><span class="mono" style="color:var(--iron-ink)">§ 04 — Железо</span><span class="ln"></span></div>
+      <h2 class="stitle reveal d1">Железо: без него кровь хуже носит кислород.</h2>
+    </div>
+    <div class="nutri irn reveal d1">
+      <div class="nutri-head">
+        <div class="badge"><div class="n">26</div><div class="s">Fe</div></div>
+        <div>
+          <h3>Зачем оно нужно</h3>
+          <div class="role">Гемоглобин → кислород → энергия и концентрация</div>
+        </div>
+      </div>
+      <div class="cols2">
+        <div class="prose">
+          <p>Железо входит в гемоглобин — белок, который переносит кислород по крови. Мало железа — клеткам, включая мозг и мышцы, не хватает кислорода. Отсюда усталость, одышка при обычной нагрузке, бледность и трудности с концентрацией.<sup class="ref" data-ref="2">2</sup></p>
+          <p>Когда запасы истощаются, развивается железодефицитная анемия. Женщины репродуктивного возраста и подростки — в группе повышенного риска.<sup class="ref" data-ref="2">2</sup></p>
+          <div class="dose">
+            <div class="dosecard"><div class="lab">Мужчины · 19+</div><div class="val">8<small>мг/сут</small></div></div>
+            <div class="dosecard"><div class="lab">Женщины · 19–50</div><div class="val">18<small>мг/сут</small></div></div>
+            <div class="dosecard"><div class="lab">Беременность</div><div class="val">27<small>мг/сут</small></div></div>
+          </div>
+          <div style="margin-top:20px" class="mono kicker">Признаки, на которые смотрят</div>
+          <div class="signs">
+            <span class="sign">Усталость даже после сна</span><span class="sign">Бледность</span><span class="sign">Одышка, сердцебиение</span><span class="sign">Ломкие ногти, выпадение волос</span><span class="sign">Тяга грызть лёд</span><span class="sign">Трудно сосредоточиться</span>
+          </div>
+          <div class="absorb">
+            <div class="col up"><h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>Усиливают усвоение</h5><ul><li>Витамин C — даже 25–50 мг заметно повышают усвоение растительного железа</li><li>Мясо, рыба, птица рядом с растительными источниками</li></ul></div>
+            <div class="col down"><h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>Мешают усвоению</h5><ul><li>Кофе, чай, красное вино (полифенолы)</li><li>Кальций и молочка, фитаты злаков — разноси во времени на 1–2 часа</li></ul></div>
+          </div>
+        </div>
+        <div>
+          <div class="mono kicker" style="margin-bottom:6px">Где брать · железо на порцию</div>
+          <div class="chart" data-chart="irn" data-max="18">
+            <div class="bar"><span class="blab">Обогащённые хлопья, порция</span><span class="track"><span class="fill" data-v="18"></span></span><span class="bval">18 мг</span></div>
+            <div class="bar"><span class="blab">Устрицы, 85 г</span><span class="track"><span class="fill" data-v="8"></span></span><span class="bval">8 мг</span></div>
+            <div class="bar"><span class="blab">Белая фасоль, 1 чашка</span><span class="track"><span class="fill" data-v="8"></span></span><span class="bval">8 мг</span></div>
+            <div class="bar"><span class="blab">Тёмный шоколад, 85 г</span><span class="track"><span class="fill" data-v="7"></span></span><span class="bval">7 мг</span></div>
+            <div class="bar"><span class="blab">Говяжья печень, 85 г</span><span class="track"><span class="fill" data-v="5"></span></span><span class="bval">5 мг</span></div>
+            <div class="bar"><span class="blab">Чечевица, ½ чашки</span><span class="track"><span class="fill" data-v="3"></span></span><span class="bval">3 мг</span></div>
+            <div class="bar"><span class="blab">Шпинат отварной, ½ чашки</span><span class="track"><span class="fill" data-v="3"></span></span><span class="bval">3 мг</span></div>
+          </div>
+          <div class="chart-note">Ориентировочные значения на порцию · NIH ODS<sup class="ref" data-ref="2">2</sup></div>
+          <div class="callout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7z"></path></svg>
+            <div>Лайфхак: добавь <b>витамин C</b> к растительному железу — болгарский перец, цитрус или ягоды в один приём. А кофе выпей <b>через 1–2 часа</b> после еды, а не во время.<sup class="ref" data-ref="7">7</sup></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §05 SELF-CHECK ============ -->
+<section id="check">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sref reveal"><span class="mono">§ 05 — Проверь себя</span><span class="ln"></span></div>
+      <h2 class="stitle reveal d1">Быстрая самопроверка риска.</h2>
+      <p class="lead reveal d2">Отметь то, что про тебя. Это не диагноз — а повод обратить внимание и, если что, сдать анализ. Ничего не отправляется: всё считается прямо в браузере.</p>
+    </div>
+    <div class="panel reveal d1">
+      <div class="panel-top">
+        <h3>Что из этого тебе знакомо?</h3>
+        <span class="seg-label">Отмечено: <span id="checkCount">0</span></span>
+      </div>
+      <div class="panel-body">
+        <div class="qgrid">
+          <div class="qcol i">
+            <h4><i></i>Ближе к йоду</h4>
+            <div class="chips" id="iodQ">
+              <button class="chip" aria-pressed="false"><span class="ck">+</span>Постоянно мёрзну</button>
+              <button class="chip" aria-pressed="false"><span class="ck">+</span>Сухая кожа и волосы</button>
+              <button class="chip" aria-pressed="false"><span class="ck">+</span>«Туман», трудно сосредоточиться</button>
+              <button class="chip" aria-pressed="false"><span class="ck">+</span>Набор веса без причины</button>
+              <button class="chip" aria-pressed="false"><span class="ck">+</span>Почти не ем рыбу и морепродукты</button>
+              <button class="chip" aria-pressed="false"><span class="ck">+</span>Не пользуюсь йодированной солью</button>
+            </div>
+          </div>
+          <div class="qcol f">
+            <h4><i></i>Ближе к железу</h4>
+            <div class="chips" id="irnQ">
+              <button class="chip" aria-pressed="false"><span class="ck">+</span>Усталость даже после сна</button>
+              <button class="chip" aria-pressed="false"><span class="ck">+</span>Бледная кожа, тёмные круги</button>
+              <button class="chip" aria-pressed="false"><span class="ck">+</span>Одышка / сердцебиение при нагрузке</button>
+              <button class="chip" aria-pressed="false"><span class="ck">+</span>Ломкие ногти, выпадение волос</button>
+              <button class="chip" aria-pressed="false"><span class="ck">+</span>Обильные менструации</button>
+              <button class="chip" aria-pressed="false"><span class="ck">+</span>Кофе / чай во время еды</button>
+            </div>
+          </div>
+        </div>
+        <div class="verdict" aria-live="polite">
+          <div class="meter" id="checkMeter" style="--p:0;--mc:var(--muted)"><div class="mv"><b id="checkPct">0</b><span>риск</span></div></div>
+          <div class="vtext">
+            <h4 id="checkTitle">Отметь пункты выше</h4>
+            <p id="checkDesc">Чем больше совпадений — тем больше поводов проверить уровень железа и работу щитовидной железы у врача.</p>
+            <div class="hints" id="checkHints"></div>
+          </div>
+        </div>
+        <div class="medwarn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+          <span>Это ориентир, а не диагноз. Симптомы неспецифичны и могут говорить о другом. При стойких жалобах — к врачу и анализы (например, ферритин для железа и ТТГ для щитовидки).</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §06 CALCULATOR ============ -->
+<section id="calc" style="background:var(--surface-2)">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sref reveal"><span class="mono">§ 06 — Собери день</span><span class="ln"></span></div>
+      <h2 class="stitle reveal d1">Калькулятор: сколько ты уже набрал за день?</h2>
+      <p class="lead reveal d2">Отметь, что съел сегодня, — и посмотри, насколько закрыты нормы по йоду и железу. Значения ориентировочные, на порцию.</p>
+    </div>
+    <div class="panel reveal d1">
+      <div class="panel-body">
+        <div class="calc-controls">
+          <div>
+            <div class="seg-label" style="margin-bottom:6px">Норма железа зависит от пола</div>
+            <div class="seg" id="sexSeg" role="group" aria-label="Пол">
+              <button data-sex="f" aria-pressed="true">Женщина · 18 мг</button>
+              <button data-sex="m" aria-pressed="false">Мужчина · 8 мг</button>
+            </div>
+          </div>
+        </div>
+        <div class="foodgrid" id="foodGrid"></div>
+        <div class="results">
+          <div class="rcard i">
+            <div class="rh"><span class="nm"><i></i>Йод</span><span class="pct" id="iodPct">0%</span></div>
+            <div class="rtrack"><span class="rfill" id="iodFill"></span></div>
+            <div class="rmeta" id="iodMeta">0 из 150 мкг</div>
+          </div>
+          <div class="rcard f">
+            <div class="rh"><span class="nm"><i></i>Железо</span><span class="pct" id="irnPct">0%</span></div>
+            <div class="rtrack"><span class="rfill" id="irnFill"></span></div>
+            <div class="rmeta" id="irnMeta">0 из 18 мг</div>
+          </div>
+        </div>
+        <div class="rtip" id="calcTip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"></path><path d="M9 21h6M10 17v4M14 17v4"></path></svg>
+          <span id="calcTipText">Отметь продукты выше — покажу, чего не хватает, и подскажу, чем добрать.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §07 WHAT TO DO ============ -->
+<section id="do">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sref reveal"><span class="mono">§ 07 — Что делать</span><span class="ln"></span></div>
+      <h2 class="stitle reveal d1">Пять привычек, которые реально работают.</h2>
+    </div>
+    <div class="todo reveal d1">
+      <div class="item"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><div><h4>Перейди на йодированную соль</h4><p>Самый дешёвый и надёжный способ закрыть норму йода. Просто замени обычную соль.</p></div></div>
+      <div class="item"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><div><h4>Рыба и морепродукты 1–2 раза в неделю</h4><p>Треска, другая белая рыба, креветки — сильные источники йода, плюс белок.</p></div></div>
+      <div class="item"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><div><h4>Железо + витамин C в один приём</h4><p>Добавь болгарский перец, цитрус или ягоды к бобовым и зелени — усвоение растительного железа заметно выше.</p></div></div>
+      <div class="item"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><div><h4>Кофе и чай — не во время еды</h4><p>Сдвинь их на 1–2 часа после приёма пищи, чтобы не блокировать усвоение железа.</p></div></div>
+      <div class="bigwarn">
+        <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span>
+        <div><h4>Не глотай добавки «на всякий случай»</h4><p>Избыток и йода, и железа тоже вреден. Не назначай себе БАДы сам — сначала анализ крови и консультация врача. Особенно осторожно с железом: его нельзя принимать без подтверждённого дефицита.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §08 SOURCES + RIGHTS ============ -->
+<section id="src" class="src-sec">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sref reveal"><span class="mono">§ 08 — Источники и права</span><span class="ln"></span></div>
+      <h2 class="stitle reveal d1">Откуда цифры и почему это можно публиковать.</h2>
+      <p class="lead reveal d2">Все факты опираются на авторитетные открытые источники. Ссылки ниже — кликабельные.</p>
+    </div>
+    <div class="srclist reveal d1">
+      <div class="srcitem"><span class="si">1</span><span class="st"><b>NIH Office of Dietary Supplements — Iodine.</b><span>Fact Sheet for Health Professionals. Нормы, дефицит, содержание в продуктах.</span></span><a class="slink" href="https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/" target="_blank" rel="noopener noreferrer">ods.od.nih.gov ↗</a></div>
+      <div class="srcitem"><span class="si">2</span><span class="st"><b>NIH Office of Dietary Supplements — Iron.</b><span>Fact Sheet for Health Professionals. Нормы 8/18/27 мг, группы риска, продукты.</span></span><a class="slink" href="https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/" target="_blank" rel="noopener noreferrer">ods.od.nih.gov ↗</a></div>
+      <div class="srcitem"><span class="si">3</span><span class="st"><b>World Health Organization — Anaemia.</b><span>Глобальная распространённость анемии; железодефицит как ведущая причина.</span></span><a class="slink" href="https://www.who.int/news-room/fact-sheets/detail/anaemia" target="_blank" rel="noopener noreferrer">who.int ↗</a></div>
+      <div class="srcitem"><span class="si">4</span><span class="st"><b>WHO — Anaemia in women and children (GHO).</b><span>Данные мониторинга по анемии у женщин репродуктивного возраста.</span></span><a class="slink" href="https://www.who.int/data/gho/data/themes/topics/anaemia_in_women_and_children" target="_blank" rel="noopener noreferrer">who.int ↗</a></div>
+      <div class="srcitem"><span class="si">5</span><span class="st"><b>Iodine Global Network (IGN).</b><span>Йододефицит как ведущая предотвратимая причина повреждения мозга; роль йодированной соли.</span></span><a class="slink" href="https://ign.org/" target="_blank" rel="noopener noreferrer">ign.org ↗</a></div>
+      <div class="srcitem"><span class="si">6</span><span class="st"><b>UNICEF — Iodine deficiency &amp; newborn brain damage.</b><span>Влияние дефицита йода на развитие мозга и IQ.</span></span><a class="slink" href="https://www.unicef.org/press-releases/newborns-brain-damage-iodine-deficiency" target="_blank" rel="noopener noreferrer">unicef.org ↗</a></div>
+      <div class="srcitem"><span class="si">7</span><span class="st"><b>Dietary Iron — StatPearls, NCBI Bookshelf.</b><span>Гемовое/негемовое железо; усилители и ингибиторы усвоения (витамин C, полифенолы).</span></span><a class="slink" href="https://www.ncbi.nlm.nih.gov/books/NBK540969/" target="_blank" rel="noopener noreferrer">ncbi.nlm.nih.gov ↗</a></div>
+    </div>
+
+    <div class="rights">
+      <div class="rcell">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg>Права и лицензии</h4>
+        <p><b>Тексты</b> — оригинальные, написаны специально для этого материала. Можно опубликовать под выбранной вами лицензией.</p>
+        <p><b>Вся графика, иконки, диаграммы и вёрстка</b> собраны кодом (SVG/CSS). Сторонние изображения и шрифты не используются — только системные шрифты. Значит, нет чужих авторских прав.</p>
+        <p><b>Данные и факты</b> взяты из открытых источников: материалы NIH ODS — общественное достояние (произведение правительства США); данные ВОЗ, UNICEF и IGN приведены со ссылкой в информационных целях.</p>
+        <span class="lic-badge">✓ Готово к публикации · без чужих авторских прав</span>
+      </div>
+      <div class="rcell">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>Медицинская оговорка</h4>
+        <p>Материал носит образовательный характер и не заменяет консультацию врача, диагностику или лечение.</p>
+        <p>Не используйте его для самостоятельной постановки диагноза или назначения добавок. Нормы приведены для здоровых взрослых; при беременности, хронических заболеваниях и приёме лекарств требования отличаются.</p>
+        <p>При стойких симптомах обратитесь к врачу и сдайте анализы.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="mono">53·I × 26·Fe — Скрытый дефицит · 2026</div>
+    <div class="med">Образовательный материал о нехватке йода и железа у студентов. Не является медицинской консультацией. Источники: NIH ODS, ВОЗ, UNICEF, IGN, NCBI.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- theme toggle ---- */
+  var root = document.documentElement, tbtn = document.getElementById('themebtn');
+  function iconFor(mode){
+    var sun='<circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>';
+    var moon='<path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8z"></path>';
+    document.getElementById('themeicon').innerHTML = mode==='dark'?sun:moon;
+  }
+  function currentMode(){
+    if(root.getAttribute('data-theme')) return root.getAttribute('data-theme');
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  }
+  iconFor(currentMode());
+  tbtn.addEventListener('click',function(){
+    var next = currentMode()==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next); iconFor(next);
+  });
+
+  /* ---- scroll progress ---- */
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max>0 ? (h.scrollTop/max*100) : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---- reveal on scroll ---- */
+  var revs = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    revs.forEach(function(e){e.classList.add('in')});
+  } else {
+    var ro = new IntersectionObserver(function(en){
+      en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); ro.unobserve(x.target);} });
+    }, {threshold:.14, rootMargin:'0px 0px -8% 0px'});
+    revs.forEach(function(e){ro.observe(e)});
+  }
+
+  /* ---- count up ---- */
+  function countUp(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    if(reduce){ el.textContent = target; return; }
+    var start = null, dur = 1200;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts-start)/dur,1);
+      var eased = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(target*eased);
+      if(p<1) requestAnimationFrame(step); else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if('IntersectionObserver' in window && !reduce){
+    var co = new IntersectionObserver(function(en){
+      en.forEach(function(x){ if(x.isIntersecting){ countUp(x.target); co.unobserve(x.target);} });
+    }, {threshold:.6});
+    counters.forEach(function(e){co.observe(e)});
+  } else { counters.forEach(countUp); }
+
+  /* ---- animate bar charts ---- */
+  function fillChart(chart){
+    var max = parseFloat(chart.getAttribute('data-max'))||100;
+    chart.querySelectorAll('.fill').forEach(function(f){
+      var v = parseFloat(f.getAttribute('data-v'))||0;
+      f.style.width = Math.min(v/max*100,100) + '%';
+    });
+  }
+  var charts = document.querySelectorAll('[data-chart]');
+  if('IntersectionObserver' in window && !reduce){
+    var bo = new IntersectionObserver(function(en){
+      en.forEach(function(x){ if(x.isIntersecting){ fillChart(x.target); bo.unobserve(x.target);} });
+    }, {threshold:.3});
+    charts.forEach(function(c){bo.observe(c)});
+  } else { charts.forEach(fillChart); }
+
+  /* ---- nav active state ---- */
+  var navmap = {}; document.querySelectorAll('.navlinks a').forEach(function(a){ navmap[a.getAttribute('href').slice(1)] = a; });
+  var secs = document.querySelectorAll('section[id]');
+  if('IntersectionObserver' in window){
+    var no = new IntersectionObserver(function(en){
+      en.forEach(function(x){
+        var a = navmap[x.target.id]; if(!a) return;
+        if(x.isIntersecting){ Object.keys(navmap).forEach(function(k){navmap[k].classList.remove('on')}); a.classList.add('on'); }
+      });
+    }, {threshold:.01, rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(s){no.observe(s)});
+  }
+
+  /* ---- self-check ---- */
+  var iodChips = document.querySelectorAll('#iodQ .chip');
+  var irnChips = document.querySelectorAll('#irnQ .chip');
+  var allChips = document.querySelectorAll('#iodQ .chip, #irnQ .chip');
+  var total = allChips.length;
+  var meter = document.getElementById('checkMeter'), pctEl = document.getElementById('checkPct');
+  var titleEl = document.getElementById('checkTitle'), descEl = document.getElementById('checkDesc');
+  var hintsEl = document.getElementById('checkHints'), countEl = document.getElementById('checkCount');
+  function cnt(list){ var n=0; list.forEach(function(c){ if(c.getAttribute('aria-pressed')==='true') n++; }); return n; }
+  function updateCheck(){
+    var iod = cnt(iodChips), irn = cnt(irnChips), sum = iod+irn;
+    var pct = Math.round(sum/total*100);
+    countEl.textContent = sum;
+    pctEl.textContent = pct;
+    meter.style.setProperty('--p', pct);
+    var mc, title, desc;
+    if(sum===0){ mc='var(--muted)'; title='Отметь пункты выше'; desc='Чем больше совпадений — тем больше поводов проверить уровень железа и работу щитовидной железы у врача.'; }
+    else if(pct<25){ mc='var(--good)'; title='Низкий уровень сигналов'; desc='Совпадений немного. Скорее всего, повода для тревоги нет — но привычки из блока «Что делать» всё равно полезны.'; }
+    else if(pct<55){ mc='var(--warn)'; title='Стоит присмотреться'; desc='Есть заметные совпадения. Пересмотри рацион и подумай о базовых анализах при случае.'; }
+    else { mc='var(--crit)'; title='Много совпадений'; desc='Симптомов набралось прилично. Это хороший повод обратиться к врачу и сдать анализы — не откладывай.'; }
+    meter.style.setProperty('--mc', mc);
+    titleEl.textContent = title; descEl.textContent = desc;
+    hintsEl.innerHTML='';
+    if(sum>0){
+      if(iod>=irn && iod>0){ var h1=document.createElement('span'); h1.className='vhint i'; h1.textContent='Маркеры смещены к йоду'; hintsEl.appendChild(h1); }
+      if(irn>=iod && irn>0){ var h2=document.createElement('span'); h2.className='vhint f'; h2.textContent='Маркеры смещены к железу'; hintsEl.appendChild(h2); }
+    }
+  }
+  allChips.forEach(function(c){
+    c.addEventListener('click',function(){
+      c.setAttribute('aria-pressed', c.getAttribute('aria-pressed')==='true'?'false':'true');
+      updateCheck();
+    });
+  });
+
+  /* ---- calculator ---- */
+  var FOODS = [
+    {n:'Треска, 85 г', i:158, f:0.4},
+    {n:'Молоко, 1 чашка', i:85, f:0.1},
+    {n:'Йогурт, 1 чашка', i:75, f:0.1},
+    {n:'Йодированная соль, ¼ ч.л.', i:71, f:0},
+    {n:'Креветки, 85 г', i:35, f:0.5},
+    {n:'Яйцо, 1 шт', i:26, f:0.9},
+    {n:'Обогащённые хлопья', i:5, f:18},
+    {n:'Устрицы, 85 г', i:0, f:8},
+    {n:'Белая фасоль, 1 чашка', i:0, f:8},
+    {n:'Тёмный шоколад, 85 г', i:0, f:7},
+    {n:'Говяжья печень, 85 г', i:14, f:5},
+    {n:'Чечевица, ½ чашки', i:0, f:3},
+    {n:'Шпинат, ½ чашки', i:0, f:3},
+    {n:'Тофу, ½ чашки', i:0, f:3}
+  ];
+  var IOD_TARGET = 150, ironTarget = 18, sex='f';
+  var grid = document.getElementById('foodGrid');
+  var selected = [];
+  FOODS.forEach(function(food,idx){
+    var b = document.createElement('button');
+    b.className='food'; b.setAttribute('aria-pressed','false'); b.setAttribute('type','button');
+    var meta=[]; if(food.i>0) meta.push('I '+food.i+' мкг'); if(food.f>0) meta.push('Fe '+food.f+' мг');
+    b.innerHTML = food.n + '<span class="fm">'+meta.join(' · ')+'</span>';
+    b.addEventListener('click',function(){
+      var on = b.getAttribute('aria-pressed')==='true';
+      b.setAttribute('aria-pressed', on?'false':'true');
+      if(on){ selected = selected.filter(function(x){return x!==idx}); } else { selected.push(idx); }
+      recalc();
+    });
+    grid.appendChild(b);
+  });
+  var iodPct=document.getElementById('iodPct'), irnPct=document.getElementById('irnPct');
+  var iodFill=document.getElementById('iodFill'), irnFill=document.getElementById('irnFill');
+  var iodMeta=document.getElementById('iodMeta'), irnMeta=document.getElementById('irnMeta');
+  var tipText=document.getElementById('calcTipText');
+  document.querySelectorAll('#sexSeg button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('#sexSeg button').forEach(function(b){b.setAttribute('aria-pressed','false')});
+      btn.setAttribute('aria-pressed','true');
+      sex = btn.getAttribute('data-sex'); ironTarget = sex==='f'?18:8;
+      recalc();
+    });
+  });
+  function recalc(){
+    var si=0, sf=0;
+    selected.forEach(function(idx){ si+=FOODS[idx].i; sf+=FOODS[idx].f; });
+    si=Math.round(si*10)/10; sf=Math.round(sf*10)/10;
+    var ip=Math.round(si/IOD_TARGET*100), fp=Math.round(sf/ironTarget*100);
+    iodPct.textContent=ip+'%'; irnPct.textContent=fp+'%';
+    iodFill.style.width=Math.min(ip,100)+'%'; irnFill.style.width=Math.min(fp,100)+'%';
+    iodMeta.textContent = si+' из '+IOD_TARGET+' мкг';
+    irnMeta.textContent = sf+' из '+ironTarget+' мг';
+    // tip
+    var t;
+    if(selected.length===0){ t='Отметь продукты выше — покажу, чего не хватает, и подскажу, чем добрать.'; }
+    else if(ip<60 && fp<60){ t='Пока проседают оба. Добавь рыбу или йодированную соль для йода и источник железа с витамином C.'; }
+    else if(ip<60){ t='Йода маловато. Треска, молочка или йодированная соль быстро подтянут показатель.'; }
+    else if(fp<60){ t='Железа маловато. Добавь бобовые, печень или обогащённые хлопья — и витамин C рядом для усвоения.'; }
+    else if(ip>=100 && fp>=100){ t='Отлично — обе нормы закрыты. Помни: кофе и чай лучше пить через 1–2 часа после еды.'; }
+    else { t='Хороший набор. Чтобы железо усвоилось лучше, добавь витамин C и не запивай еду кофе или чаем.'; }
+    tipText.textContent=t;
+  }
+  recalc();
+})();
+</script>
+
+</body>
+</html>
